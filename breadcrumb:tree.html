@@ -1,0 +1,459 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.ca-frame{width:100%;max-width:1024px;height:768px;background:#0e1014;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;position:relative;overflow:hidden;border-radius:12px}
+.ca-topbar{height:52px;background:#16181f;display:flex;align-items:center;justify-content:space-between;padding:0 8px;border-bottom:0.5px solid rgba(255,255,255,.08);flex-shrink:0}
+.ca-topbar-left,.ca-topbar-right{display:flex;align-items:center;gap:2px}
+.ca-topbar-center{position:absolute;left:50%;transform:translateX(-50%)}
+.tb-btn{width:40px;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;gap:2px;background:none;border:none;color:rgba(255,255,255,.55)}
+.tb-btn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85)}
+.tb-btn i{font-size:18px}.tb-btn span{font-size:8px;letter-spacing:.2px;color:rgba(255,255,255,.35)}
+.beta-pill{display:flex;align-items:center;gap:6px;background:#1f2937;border:0.5px solid rgba(80,210,170,.3);border-radius:20px;padding:5px 12px;color:rgba(255,255,255,.85);font-size:12px;font-weight:500}
+.beta-dot{width:6px;height:6px;border-radius:50%;background:rgba(80,210,170,.8)}
+.tb-sep{width:0.5px;height:24px;background:rgba(255,255,255,.1);margin:0 2px}
+.ca-breadcrumb-row{height:40px;background:#161820;border-bottom:0.5px solid rgba(255,255,255,.06);flex-shrink:0;display:flex;align-items:center;padding:0 12px;overflow:hidden;transition:opacity .2s}
+.bc-scroll{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;flex:1}
+.bc-scroll::-webkit-scrollbar{display:none}
+.bc-item{display:flex;align-items:center;flex-shrink:0}
+.bc-sep{font-size:11px;color:rgba(255,255,255,.25);padding:0 4px}
+.bc-crumb{display:flex;align-items:center;border-radius:6px;overflow:hidden}
+.bc-lbl{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:4px 6px;cursor:pointer;white-space:nowrap;color:rgba(255,255,255,.45)}
+.bc-lbl:hover{color:rgba(255,255,255,.75)}
+.bc-lbl.active{color:#ffffff;background:rgba(255,255,255,.12);border-radius:5px}
+.bc-chev{width:22px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.3);border-radius:4px;font-size:11px}
+.bc-chev:hover{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.bc-chev.open{background:rgba(255,255,255,.1);color:#fff}
+.bc-mapped-badge{display:inline-block;width:7px;height:7px;background:rgba(255,175,50,.85);border-radius:50%;margin-left:4px;vertical-align:middle;flex-shrink:0}
+.bc-no-sel{font-size:11px;color:rgba(255,255,255,.2);letter-spacing:.3px;font-style:italic;padding:0 4px}
+.ca-body{display:flex;flex:1;overflow:hidden}
+.ca-left-panel{width:268px;background:#13151b;border-right:0.5px solid rgba(255,255,255,.07);display:flex;flex-direction:column;flex-shrink:0}
+.lp-struct{padding:14px 14px 10px}
+.lp-name{font-size:20px;font-weight:700;color:#ffffff;line-height:1.2;margin-bottom:2px}
+.lp-latin{font-size:12px;color:rgba(255,255,255,.38);margin-bottom:10px}
+.lp-actions-row{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.lp-icon-btn{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.07);border:0.5px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.55);font-size:15px}
+.lp-icon-btn:hover{background:rgba(255,255,255,.13);color:rgba(255,255,255,.9)}
+.lp-action-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px;padding:0 14px}
+.lp-act{border-radius:8px;background:rgba(255,255,255,.07);border:0.5px solid rgba(255,255,255,.1);padding:8px 4px;text-align:center;cursor:pointer;color:rgba(255,255,255,.7);font-size:11px;font-weight:500;letter-spacing:.3px}
+.lp-act:hover{background:rgba(255,255,255,.12);color:#fff}
+.lp-act i{display:block;font-size:16px;margin-bottom:3px;color:rgba(70,120,255,.7)}
+.lp-nosel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px}
+.lp-nosel i{font-size:32px;color:rgba(255,255,255,.12)}
+.lp-nosel-txt{font-size:12px;color:rgba(255,255,255,.25);text-align:center;line-height:1.6}
+.lp-nosel-hint{font-size:11px;color:rgba(80,210,170,.5);cursor:pointer;margin-top:4px}
+.lp-nosel-hint:hover{color:rgba(80,210,170,.8)}
+.lp-tabs{display:flex;border-top:0.5px solid rgba(255,255,255,.07);flex-shrink:0}
+.lp-tab{flex:1;padding:10px 8px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.4px;cursor:pointer;color:rgba(255,255,255,.4);border-bottom:2px solid transparent;text-transform:uppercase}
+.lp-tab.active{color:rgba(70,120,255,.9);border-bottom-color:rgba(70,120,255,.7)}
+.lp-body{flex:1;overflow-y:auto;padding:12px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent}
+.lp-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.7}
+.ca-viewport{flex:1;background:#0e1014;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:crosshair}
+.vp-tap-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.3px;pointer-events:none;transition:opacity .3s}
+.ca-right-sidebar{width:52px;background:#13151b;border-left:0.5px solid rgba(255,255,255,.07);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex-shrink:0}
+.rs-btn{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.4);font-size:17px;border:none;background:none}
+.rs-btn:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.8)}
+.rs-btn.active{background:rgba(70,120,255,.2);color:rgba(70,120,255,.9)}
+.ca-bottom{height:40px;background:#13151b;border-top:0.5px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0}
+.cb-layer{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.cb-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2)}
+.cb-mapped-indicator{font-size:11px;color:rgba(255,175,50,.65);letter-spacing:.3px;display:none}
+.dd-dismiss{position:absolute;inset:0;z-index:49;display:none}
+.dd-dismiss.active{display:block}
+.dropdown-menu{position:absolute;background:#1e2130;border:0.5px solid rgba(255,255,255,.12);border-radius:10px;min-width:210px;max-height:420px;overflow-y:auto;z-index:51;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent}
+.dropdown-menu.open{display:block}
+.dropdown-menu::-webkit-scrollbar{width:3px}
+.dd-section-hdr{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);padding:8px 12px 4px;font-weight:600}
+.dd-item{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.72);font-weight:500}
+.dd-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.dd-item.current{color:rgba(255,255,255,.38);cursor:default}
+.dd-item.current:hover{background:none}
+.dd-divider{height:0.5px;background:rgba(255,255,255,.08);margin:4px 0}
+.dd-see-hier{display:flex;align-items:center;gap:6px;padding:8px 12px;cursor:pointer;font-size:11px;color:rgba(80,210,170,.7);font-weight:500}
+.dd-see-hier:hover{background:rgba(80,210,170,.07);color:rgba(80,210,170,1)}
+.panel-overlay{position:absolute;inset:0;z-index:60;display:none}
+.panel-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.panel-drawer{position:absolute;right:52px;top:0;bottom:0;width:300px;background:#1a1d2a;border-left:0.5px solid rgba(255,255,255,.1);display:flex;flex-direction:column;z-index:61}
+.pd-header{height:46px;background:#1e2130;border-bottom:0.5px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex-shrink:0}
+.pd-title{font-size:12px;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:.5px;text-transform:uppercase}
+.pd-close{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.4);font-size:15px}
+.pd-close:hover{background:rgba(255,255,255,.08);color:#fff}
+.pd-tabs{display:flex;background:#1a1d2a;border-bottom:0.5px solid rgba(255,255,255,.08);flex-shrink:0}
+.ptab{flex:1;padding:9px 8px;text-align:center;font-size:10px;font-weight:600;letter-spacing:.5px;cursor:pointer;text-transform:uppercase;background:rgba(255,255,255,.05);color:rgba(255,255,255,.5);border:none;border-bottom:2px solid transparent}
+.ptab.active-n{background:rgba(70,120,255,.2);color:rgba(120,160,255,.95);border-bottom-color:rgba(70,120,255,.7)}
+.ptab.active-m{background:rgba(210,140,20,.22);color:rgba(255,200,80,.9);border-bottom-color:rgba(210,140,20,.7)}
+.ptab:hover:not(.active-n):not(.active-m){background:rgba(255,255,255,.09);color:rgba(255,255,255,.75)}
+.pd-mode-banner{padding:7px 12px;font-size:10px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;flex-shrink:0}
+.pd-mode-banner.normal{background:rgba(70,120,255,.12);color:rgba(100,150,255,.8);border-bottom:0.5px solid rgba(70,120,255,.15)}
+.pd-mode-banner.mapped{background:rgba(210,140,20,.1);color:rgba(255,190,60,.7);border-bottom:0.5px solid rgba(210,140,20,.15)}
+.pd-mode-banner.nosel{background:rgba(255,255,255,.04);color:rgba(255,255,255,.3);border-bottom:0.5px solid rgba(255,255,255,.06)}
+.pd-search{padding:8px 10px;flex-shrink:0}
+.pd-search input{width:100%;background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.12);border-radius:7px;padding:6px 10px;font-size:11px;color:rgba(255,255,255,.8);outline:none}
+.pd-search input:focus{border-color:rgba(70,120,255,.5)}
+.pd-search input::placeholder{color:rgba(255,255,255,.25)}
+.pbdy{flex:1;overflow-y:auto;padding:4px 0 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent;position:relative}
+.pbdy::-webkit-scrollbar{width:3px}
+.pbdy::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1)}
+.pt-node{padding:5px 8px 5px 0;cursor:pointer;display:flex;align-items:center;gap:4px;border-left:2px solid transparent;min-height:30px}
+.pt-node:hover{background:rgba(255,255,255,.05)}
+.pt-node.n-selected{background:rgba(70,120,255,.1);border-left-color:rgba(70,120,255,.6)}
+.pt-node.n-selected .pt-lbl{color:rgba(120,160,255,.95)}
+.pt-node.m-selected{background:rgba(210,140,20,.12);border-left-color:rgba(255,175,50,.7)}
+.pt-lbl{font-size:12px;color:rgba(255,255,255,.6);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-lbl-m{font-size:12px;color:rgba(255,195,70,.65);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-sublbl{font-size:10px;color:rgba(255,255,255,.25);display:block;line-height:1.3}
+.pt-lbl-wrap{flex:1;min-width:0}
+.pt-expander{width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,.3);flex-shrink:0;cursor:pointer;border-radius:3px}
+.pt-expander:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
+.pt-expander.amber{color:rgba(255,175,50,.4)}
+.pt-expander.amber:hover{color:rgba(255,175,50,.8)}
+.pt-dotbtn{width:26px;height:26px;display:none;align-items:center;justify-content:center;border-radius:5px;cursor:pointer;font-size:14px;color:rgba(255,255,255,.35);flex-shrink:0;border:none;background:none}
+.pt-node:hover .pt-dotbtn{display:flex}
+.pt-node.ctx-active .pt-dotbtn{display:flex;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85)}
+.pt-dotbtn:hover{background:rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.pt-ctx{position:absolute;right:36px;background:#252a38;border:0.5px solid rgba(255,255,255,.15);border-radius:8px;overflow:hidden;z-index:70;min-width:136px;box-shadow:0 4px 20px rgba(0,0,0,.55)}
+.pt-ctx-item{padding:8px 14px;font-size:12px;color:rgba(255,255,255,.75);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.pt-ctx-item:hover{background:rgba(255,255,255,.09);color:#fff}
+.pt-ctx-item i{font-size:13px;color:rgba(255,255,255,.4)}
+.pt-ctx-divider{height:0.5px;background:rgba(255,255,255,.08);margin:3px 0}
+.pt-no-match{padding:16px 12px;font-size:11px;color:rgba(255,255,255,.3);text-align:center}
+.toast{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);background:#1e2130;border:0.5px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.8);z-index:80;white-space:nowrap;min-width:220px}
+.toast-undo{color:rgba(80,210,170,.85);font-weight:600;cursor:pointer;font-size:12px;padding:2px 6px;border-radius:5px}
+.toast-undo:hover{background:rgba(80,210,170,.15)}
+.toast-close{margin-left:auto;color:rgba(255,255,255,.35);cursor:pointer;font-size:14px}
+.mode-bar{height:3px;flex-shrink:0;background:#1a1d2a;transition:background .3s}
+.mode-bar.mapped{background:#1a1608}
+.lp-mapped-banner{padding:5px 14px;font-size:10px;color:rgba(255,175,50,.65);background:rgba(255,175,50,.07);border-top:0.5px solid rgba(255,175,50,.1);display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;flex-shrink:0}
+</style>
+
+<div class="ca-frame" id="ca">
+<div class="ca-topbar">
+  <div class="ca-topbar-left">
+    <div class="tb-btn"><i class="ti ti-home"></i><span>HOME</span></div>
+    <div class="tb-btn"><i class="ti ti-arrow-back-up"></i><span>UNDO</span></div>
+    <div class="tb-btn"><i class="ti ti-arrow-forward-up"></i><span>REDO</span></div>
+  </div>
+  <div class="ca-topbar-center">
+    <div class="beta-pill"><div class="beta-dot"></div><span>BETA &nbsp;·&nbsp; Brain Preview</span><span style="margin-left:8px;color:rgba(255,255,255,.25);cursor:pointer;font-size:13px">✕</span></div>
+  </div>
+  <div class="ca-topbar-right">
+    <div class="tb-btn"><i class="ti ti-grid-dots"></i><span>HUB</span></div>
+    <div class="tb-btn"><i class="ti ti-search"></i><span>SEARCH</span></div>
+    <div class="tb-sep"></div>
+    <div class="tb-btn" onclick="openPanel()"><i class="ti ti-layout-sidebar-right"></i><span>TREE</span></div>
+  </div>
+</div>
+<div class="mode-bar" id="modebar"></div>
+<div class="ca-breadcrumb-row" id="bc-row"><div class="bc-scroll" id="bc-scroll"></div></div>
+<div class="ca-body">
+  <div class="ca-left-panel" id="left-panel">
+    <!-- content injected by updateLP() -->
+  </div>
+  <div class="ca-viewport" id="viewport" onclick="handleViewportClick(event)">
+    <svg viewBox="0 0 320 240" width="320" height="240" style="opacity:.7;pointer-events:none">
+      <ellipse cx="160" cy="110" rx="120" ry="90" fill="rgba(40,50,70,.6)" stroke="rgba(70,90,130,.3)" stroke-width="1"/>
+      <ellipse cx="160" cy="80" rx="85" ry="65" fill="rgba(50,65,95,.5)" stroke="rgba(80,110,160,.25)" stroke-width="1"/>
+      <path d="M100,80 Q130,40 160,45 Q190,40 220,80" fill="none" stroke="rgba(80,110,160,.3)" stroke-width="1.5"/>
+      <ellipse id="brain-highlight" cx="160" cy="155" rx="65" ry="38" fill="rgba(70,120,255,.15)" stroke="rgba(70,120,255,.35)" stroke-width="1.5" style="cursor:pointer;pointer-events:all" onclick="event.stopPropagation();selectNode('cb')"/>
+    </svg>
+    <div class="vp-tap-hint" id="vp-hint">Tap a structure to select</div>
+  </div>
+  <div class="ca-right-sidebar" onclick="closeDD()">
+    <div class="rs-btn active"><i class="ti ti-brain"></i></div>
+    <div class="rs-btn"><i class="ti ti-layers-subtract"></i></div>
+    <div class="rs-btn"><i class="ti ti-scissors"></i></div>
+    <div class="rs-btn"><i class="ti ti-photo"></i></div>
+    <div class="rs-btn"><i class="ti ti-notes"></i></div>
+    <div style="flex:1"></div>
+    <div class="rs-btn"><i class="ti ti-settings"></i></div>
+  </div>
+</div>
+<div class="ca-bottom" onclick="closeDD()">
+  <div class="cb-layer"><i class="ti ti-user"></i><span>Layer 1 · Nervous System</span></div>
+  <div class="cb-dot"></div>
+  <div class="cb-mapped-indicator" id="cb-mapped"><i class="ti ti-diamond" style="font-size:10px"></i> Mapped</div>
+</div>
+<div class="dd-dismiss" id="dd-dismiss" onclick="closeDD()"></div>
+<div class="dropdown-menu" id="dd-menu"></div>
+<div class="panel-overlay" id="panel-overlay">
+  <div class="panel-backdrop" onclick="closePanel()"></div>
+  <div class="panel-drawer" id="panel-drawer">
+    <div class="pd-header">
+      <span class="pd-title">Anatomy Tree</span>
+      <div class="pd-close" onclick="closePanel()"><i class="ti ti-x"></i></div>
+    </div>
+    <div class="pd-tabs">
+      <button class="ptab" id="ptab-n" onclick="switchPTab('n')">Normal</button>
+      <button class="ptab" id="ptab-m" onclick="switchPTab('m')">Mapped</button>
+    </div>
+    <div class="pd-mode-banner" id="pd-banner"></div>
+    <div class="pd-search"><input type="text" id="psearch" placeholder="Search anatomy…" oninput="renderPanel()"></div>
+    <div class="pbdy" id="pbdy"></div>
+  </div>
+</div>
+<div class="toast" id="toast" style="display:none">
+  <i class="ti ti-arrows-exchange" style="font-size:15px;color:rgba(80,210,170,.7)"></i>
+  <span id="toast-msg"></span>
+  <span class="toast-undo" onclick="undoLast()">Undo</span>
+  <span class="toast-close" onclick="clearToast()">✕</span>
+</div>
+</div>
+
+<script>
+var NODES={
+  ns:{l:'NS',sibs:[],ch:['cns','pns','ans'],parent:null},
+  cns:{l:'CNS',sibs:['pns','ans'],ch:['brain','sc','men'],parent:'ns'},
+  pns:{l:'PNS',sibs:['cns','ans'],ch:[],parent:'ns'},
+  ans:{l:'ANS',sibs:['cns','pns'],ch:[],parent:'ns'},
+  brain:{l:'Brain',sibs:['sc','men'],ch:['cb','cortex','bs','dien'],parent:'cns'},
+  sc:{l:'Spinal cord',sibs:['brain','men'],ch:[],parent:'cns'},
+  men:{l:'Meninges',sibs:['brain','sc'],ch:['dura','arach','pia'],parent:'cns'},
+  cb:{l:'Cerebellum',sibs:['cortex','bs','dien'],ch:['hfr','hfl','pfr','pfl','ant','post','flocc'],parent:'brain'},
+  cortex:{l:'Cerebral cortex',sibs:['cb','bs','dien'],ch:[],parent:'brain'},
+  bs:{l:'Brainstem',sibs:['cb','cortex','dien'],ch:[],parent:'brain'},
+  dien:{l:'Diencephalon',sibs:['cb','cortex','bs'],ch:[],parent:'brain'},
+  hfr:{l:'Horiz. fissure (r)',sibs:['hfl','pfr','pfl','ant','post','flocc'],ch:[],parent:'cb'},
+  hfl:{l:'Horiz. fissure (l)',sibs:['hfr','pfr','pfl','ant','post','flocc'],ch:[],parent:'cb'},
+  pfr:{l:'Primary fissure (r)',sibs:['hfr','hfl','pfl','ant','post','flocc'],ch:[],parent:'cb'},
+  pfl:{l:'Primary fissure (l)',sibs:['hfr','hfl','pfr','ant','post','flocc'],ch:[],parent:'cb'},
+  ant:{l:'Anterior lobe',sibs:['hfr','hfl','pfr','pfl','post','flocc'],ch:[],parent:'cb'},
+  post:{l:'Posterior lobe',sibs:['hfr','hfl','pfr','pfl','ant','flocc'],ch:[],parent:'cb'},
+  flocc:{l:'Flocculus',sibs:['hfr','hfl','pfr','pfl','ant','post'],ch:[],parent:'cb'},
+  dura:{l:'Dura mater',sibs:['arach','pia'],ch:[],parent:'men'},
+  arach:{l:'Arachnoid mater',sibs:['dura','pia'],ch:[],parent:'men'},
+  pia:{l:'Pia mater',sibs:['dura','arach'],ch:[],parent:'men'}
+};
+
+var MNODES={"mp0":{l:"Brain",parent:null,ch:["mp1","mp110","mp143","mp159","mp206"]},"mp1":{l:"Telencephalon",parent:"mp0",ch:["mp2","mp9","mp15","mp23"]},"mp2":{l:"Corpus callosum",parent:"mp1",ch:["mp3"]},"mp3":{l:"Parts of corpus callosum",parent:"mp2",ch:["mp4","mp5","mp6","mp7","mp8"]},"mp4":{l:"Rostrum of corpus callosum",parent:"mp3",ch:[]},"mp5":{l:"Genu of corpus callosum",parent:"mp3",ch:[]},"mp6":{l:"Trunk of corpus callosum",parent:"mp3",ch:[]},"mp7":{l:"Isthmus of corpus callosum",parent:"mp3",ch:[]},"mp8":{l:"Splenium of corpus callosum",parent:"mp3",ch:[]},"mp9":{l:"Corpus striatum",parent:"mp1",ch:["mp10"]},"mp10":{l:"Caudate nucleus",parent:"mp9",ch:["mp11"]},"mp11":{l:"Parts of caudate nucleus",parent:"mp10",ch:["mp12","mp13","mp14"]},"mp12":{l:"Head of caudate nucleus",parent:"mp11",ch:[]},"mp13":{l:"Body of caudate nucleus",parent:"mp11",ch:[]},"mp14":{l:"Tail of caudate nucleus",parent:"mp11",ch:[]},"mp15":{l:"Fornix",parent:"mp1",ch:["mp16"]},"mp16":{l:"Parts of fornix",parent:"mp15",ch:["mp17","mp18","mp19","mp20","mp21","mp22"]},"mp17":{l:"Crus of fornix",parent:"mp16",ch:[]},"mp18":{l:"Hippocampal commissure",parent:"mp16",ch:[]},"mp19":{l:"Body of fornix",parent:"mp16",ch:[]},"mp20":{l:"Column of fornix",parent:"mp16",ch:[]},"mp21":{l:"Precommissural fornix",parent:"mp16",ch:[]},"mp22":{l:"Postcommissural fornix",parent:"mp16",ch:[]},"mp23":{l:"Cerebral hemispheres",parent:"mp1",ch:["mp24","mp63","mp97"]},"mp24":{l:"Gyri of cerebrum",parent:"mp23",ch:["mp25","mp38","mp45","mp50","mp57"]},"mp25":{l:"Frontal lobe",parent:"mp24",ch:["mp26","mp27","mp28","mp29","mp30","mp31","mp32","mp33","mp34","mp35","mp36","mp37"]},"mp26":{l:"Superior frontal gyrus",parent:"mp25",ch:[]},"mp27":{l:"Middle frontal gyrus",parent:"mp25",ch:[]},"mp28":{l:"Inferior frontal gyrus",parent:"mp25",ch:[]},"mp29":{l:"Anterior paracentral gyrus",parent:"mp25",ch:[]},"mp30":{l:"Medial orbital gyrus",parent:"mp25",ch:[]},"mp31":{l:"Anterior orbital gyrus",parent:"mp25",ch:[]},"mp32":{l:"Posterior orbital gyrus",parent:"mp25",ch:[]},"mp33":{l:"Lateral orbital gyrus",parent:"mp25",ch:[]},"mp34":{l:"Straight gyrus",parent:"mp25",ch:[]},"mp35":{l:"Precentral gyrus",parent:"mp25",ch:[]},"mp36":{l:"Inferior rostral gyrus",parent:"mp25",ch:[]},"mp37":{l:"Superior rostral gyrus",parent:"mp25",ch:[]},"mp38":{l:"Parietal lobe",parent:"mp24",ch:["mp39","mp40","mp41","mp42","mp43","mp44"]},"mp39":{l:"Postcentral gyrus",parent:"mp38",ch:[]},"mp40":{l:"Posterior paracentral gyrus",parent:"mp38",ch:[]},"mp41":{l:"Precuneus",parent:"mp38",ch:[]},"mp42":{l:"Supramarginal gyrus",parent:"mp38",ch:[]},"mp43":{l:"Superior parietal lobule",parent:"mp38",ch:[]},"mp44":{l:"Angular gyrus",parent:"mp38",ch:[]},"mp45":{l:"Temporal lobe",parent:"mp24",ch:["mp46","mp47","mp48","mp49"]},"mp46":{l:"Superior temporal gyrus",parent:"mp45",ch:[]},"mp47":{l:"Middle temporal gyrus",parent:"mp45",ch:[]},"mp48":{l:"Inferior temporal gyrus",parent:"mp45",ch:[]},"mp49":{l:"Anterior fusiform gyrus",parent:"mp45",ch:[]},"mp50":{l:"Occipital lobe",parent:"mp24",ch:["mp51","mp52","mp53","mp54","mp55","mp56"]},"mp51":{l:"Lingual gyrus",parent:"mp50",ch:[]},"mp52":{l:"Cuneus",parent:"mp50",ch:[]},"mp53":{l:"Superior occipital gyrus",parent:"mp50",ch:[]},"mp54":{l:"Middle occipital gyrus",parent:"mp50",ch:[]},"mp55":{l:"Inferior occipital gyrus",parent:"mp50",ch:[]},"mp56":{l:"Posterior fusiform gyrus",parent:"mp50",ch:[]},"mp57":{l:"Limbic lobe",parent:"mp24",ch:["mp58","mp59","mp60","mp61","mp62"]},"mp58":{l:"Cingulate gyrus",parent:"mp57",ch:[]},"mp59":{l:"Uncus",parent:"mp57",ch:[]},"mp60":{l:"Subcallosal area",parent:"mp57",ch:[]},"mp61":{l:"Parahipppocampal gyrus",parent:"mp57",ch:[]},"mp62":{l:"Paraterminal gyrus",parent:"mp57",ch:[]},"mp63":{l:"Sulci of cerebrum",parent:"mp23",ch:["mp89"]},"mp89":{l:"Interlobar sulci",parent:"mp63",ch:["mp90","mp91","mp92","mp93","mp94","mp95","mp96"]},"mp90":{l:"Cingulate sulcus",parent:"mp89",ch:[]},"mp91":{l:"Central sulcus",parent:"mp89",ch:[]},"mp92":{l:"Subparietal sulcus",parent:"mp89",ch:[]},"mp93":{l:"Lateral sulcus",parent:"mp89",ch:[]},"mp94":{l:"Occipitotemporal sulcus",parent:"mp89",ch:[]},"mp95":{l:"Parietooccipital sulcus",parent:"mp89",ch:[]},"mp96":{l:"Collateral sulcus",parent:"mp89",ch:[]},"mp97":{l:"Functional areas of cerebrum",parent:"mp23",ch:["mp108"]},"mp108":{l:"Interlobar",parent:"mp97",ch:["mp109"]},"mp109":{l:"Wernicke's area",parent:"mp108",ch:[]},"mp110":{l:"Diencephalon",parent:"mp0",ch:["mp111","mp115","mp131","mp136"]},"mp111":{l:"Hypothalamus",parent:"mp110",ch:["mp112"]},"mp112":{l:"Landmarks of hypothalamus",parent:"mp111",ch:["mp113","mp114"]},"mp113":{l:"Tuber cinereum",parent:"mp112",ch:[]},"mp114":{l:"Hypothalamic sulcus",parent:"mp112",ch:[]},"mp115":{l:"Thalamus",parent:"mp110",ch:["mp116"]},"mp116":{l:"Nuclei & landmarks of thalamus",parent:"mp115",ch:["mp117","mp118","mp119","mp120","mp121","mp122","mp127"]},"mp117":{l:"Internal medullary lamina",parent:"mp116",ch:[]},"mp118":{l:"Interthalamic adhesion",parent:"mp116",ch:[]},"mp119":{l:"Anterior nuclei of thalamus",parent:"mp116",ch:[]},"mp120":{l:"Mediodorsal nucleus",parent:"mp116",ch:[]},"mp121":{l:"Midline nuclei of thalamus",parent:"mp116",ch:[]},"mp122":{l:"Lateral nuclei of thalamus",parent:"mp116",ch:["mp123","mp124","mp125","mp126"]},"mp123":{l:"Ventral anterior nucleus",parent:"mp122",ch:[]},"mp124":{l:"Ventral lateral nucleus",parent:"mp122",ch:[]},"mp125":{l:"Ventral posterolateral nucleus",parent:"mp122",ch:[]},"mp126":{l:"Ventral posteromedial nucleus",parent:"mp122",ch:[]},"mp127":{l:"Dorsal nuclei of thalamus",parent:"mp116",ch:["mp128","mp129","mp130"]},"mp128":{l:"Lateral dorsal nucleus",parent:"mp127",ch:[]},"mp129":{l:"Lateral posterior nucleus",parent:"mp127",ch:[]},"mp130":{l:"Pulvinar",parent:"mp127",ch:[]},"mp131":{l:"Epithalamus",parent:"mp110",ch:["mp132"]},"mp132":{l:"Landmarks of epithalamus",parent:"mp131",ch:["mp133","mp134","mp135"]},"mp133":{l:"Posterior commissure",parent:"mp132",ch:[]},"mp134":{l:"Habenular commissure",parent:"mp132",ch:[]},"mp135":{l:"Habenular trigone",parent:"mp132",ch:[]},"mp136":{l:"Internal capsule",parent:"mp110",ch:["mp137"]},"mp137":{l:"Parts of internal capsule",parent:"mp136",ch:["mp138","mp139","mp140","mp141","mp142"]},"mp138":{l:"Anterior limb of internal capsule",parent:"mp137",ch:[]},"mp139":{l:"Genu of internal capsule",parent:"mp137",ch:[]},"mp140":{l:"Posterior limb of internal capsule",parent:"mp137",ch:[]},"mp141":{l:"Retrolentiform limb of internal capsule",parent:"mp137",ch:[]},"mp142":{l:"Sublentiform limb of internal capsule",parent:"mp137",ch:[]},"mp143":{l:"Ventricular system",parent:"mp0",ch:["mp144"]},"mp144":{l:"Landmarks of ventricular system",parent:"mp143",ch:["mp145","mp151","mp156"]},"mp145":{l:"Lateral ventricle",parent:"mp144",ch:["mp146","mp147","mp148","mp149","mp150"]},"mp146":{l:"Frontal horn of lateral ventricle",parent:"mp145",ch:[]},"mp147":{l:"Central part of lateral ventricle",parent:"mp145",ch:[]},"mp148":{l:"Atrium of lateral ventricle",parent:"mp145",ch:[]},"mp149":{l:"Occipital horn of lateral ventricle",parent:"mp145",ch:[]},"mp150":{l:"Temporal horn of lateral ventricle",parent:"mp145",ch:[]},"mp151":{l:"Third ventricle",parent:"mp144",ch:["mp152","mp153","mp154","mp155"]},"mp152":{l:"Supraoptic recess",parent:"mp151",ch:[]},"mp153":{l:"Infundibular recess",parent:"mp151",ch:[]},"mp154":{l:"Suprapineal recess",parent:"mp151",ch:[]},"mp155":{l:"Pineal recess",parent:"mp151",ch:[]},"mp156":{l:"Fourth ventricle",parent:"mp144",ch:["mp157","mp158"]},"mp157":{l:"Lateral aperture of fourth ventricle",parent:"mp156",ch:[]},"mp158":{l:"Median aperture of fourth ventricle",parent:"mp156",ch:[]},"mp159":{l:"Cerebellum",parent:"mp0",ch:["mp160","mp190","mp202"]},"mp160":{l:"Lobules of cerebellum",parent:"mp159",ch:["mp161","mp172","mp187"]},"mp161":{l:"Anterior lobe of cerebellum",parent:"mp160",ch:["mp162","mp163","mp164","mp167","mp168","mp169"]},"mp162":{l:"Lingula",parent:"mp161",ch:[]},"mp163":{l:"Central lobule",parent:"mp161",ch:[]},"mp164":{l:"Culmen",parent:"mp161",ch:["mp165","mp166"]},"mp165":{l:"Anterior part of culmen",parent:"mp164",ch:[]},"mp166":{l:"Posterior part of culmen",parent:"mp164",ch:[]},"mp167":{l:"Vincingulum",parent:"mp161",ch:[]},"mp168":{l:"Wing of central lobule",parent:"mp161",ch:[]},"mp169":{l:"Anterior quadrangular lobule",parent:"mp161",ch:["mp170","mp171"]},"mp170":{l:"Anterior part of anterior quadrangular lobule",parent:"mp169",ch:[]},"mp171":{l:"Posterior part of anterior quadrangular lobule",parent:"mp169",ch:[]},"mp172":{l:"Posterior lobe of cerebellum",parent:"mp160",ch:["mp173","mp174","mp175","mp176","mp177","mp178","mp179","mp182","mp183","mp186"]},"mp173":{l:"Declive",parent:"mp172",ch:[]},"mp174":{l:"Folium",parent:"mp172",ch:[]},"mp175":{l:"Tuber",parent:"mp172",ch:[]},"mp176":{l:"Pyramis",parent:"mp172",ch:[]},"mp177":{l:"Uvula",parent:"mp172",ch:[]},"mp178":{l:"Posterior quadrangular lobule",parent:"mp172",ch:[]},"mp179":{l:"Semilunar lobules",parent:"mp172",ch:["mp180","mp181"]},"mp180":{l:"Superior semilunar lobule",parent:"mp179",ch:[]},"mp181":{l:"Posterior semilunar lobule",parent:"mp179",ch:[]},"mp182":{l:"Gracile lobule",parent:"mp172",ch:[]},"mp183":{l:"Biventral lobule",parent:"mp172",ch:["mp184","mp185"]},"mp184":{l:"Lateral part of biventral lobule",parent:"mp183",ch:[]},"mp185":{l:"Medial part of biventral lobule",parent:"mp183",ch:[]},"mp186":{l:"Tonsil",parent:"mp172",ch:[]},"mp187":{l:"Flocculonodular lobe",parent:"mp160",ch:["mp188","mp189"]},"mp188":{l:"Nodulus",parent:"mp187",ch:[]},"mp189":{l:"Flocculus",parent:"mp187",ch:[]},"mp190":{l:"Fissures of cerebellum",parent:"mp159",ch:["mp191","mp192","mp193","mp194","mp195","mp196","mp197","mp198","mp199","mp200","mp201"]},"mp191":{l:"Precentral fissure",parent:"mp190",ch:[]},"mp192":{l:"Preculminate fissure",parent:"mp190",ch:[]},"mp193":{l:"Intraculminate fissure",parent:"mp190",ch:[]},"mp194":{l:"Primary fissure",parent:"mp190",ch:[]},"mp195":{l:"Superior posterior fissure",parent:"mp190",ch:[]},"mp196":{l:"Horizontal fissure",parent:"mp190",ch:[]},"mp197":{l:"Lunogracile fissure",parent:"mp190",ch:[]},"mp198":{l:"Prebiventral fissure",parent:"mp190",ch:[]},"mp199":{l:"Intrabiventral fissure",parent:"mp190",ch:[]},"mp200":{l:"Secondary fissure",parent:"mp190",ch:[]},"mp201":{l:"Posterolateral fissure",parent:"mp190",ch:[]},"mp202":{l:"Functional areas of cerebellum",parent:"mp159",ch:["mp203","mp204","mp205"]},"mp203":{l:"Vestibulocerebellum",parent:"mp202",ch:[]},"mp204":{l:"Spinocerebellum",parent:"mp202",ch:[]},"mp205":{l:"Pontocerebellum",parent:"mp202",ch:[]},"mp206":{l:"Brainstem",parent:"mp0",ch:["mp207","mp244"]},"mp207":{l:"Landmarks of brainstem",parent:"mp206",ch:["mp208","mp216","mp222"]},"mp208":{l:"Midbrain",parent:"mp207",ch:["mp209","mp210","mp211"]},"mp209":{l:"Cerebral peduncle",parent:"mp208",ch:[]},"mp210":{l:"Frenulum of superior medullary velum",parent:"mp208",ch:[]},"mp211":{l:"Tectum of Midbrain",parent:"mp208",ch:["mp212","mp213","mp214","mp215"]},"mp212":{l:"Superior colliculus",parent:"mp211",ch:[]},"mp213":{l:"Brachium of superior colliculus",parent:"mp211",ch:[]},"mp214":{l:"Inferior colliculus",parent:"mp211",ch:[]},"mp215":{l:"Brachium of inferior colliculus",parent:"mp211",ch:[]},"mp216":{l:"Pontine triangle",parent:"mp207",ch:["mp217","mp218","mp219","mp220","mp221"]},"mp217":{l:"Median eminence of pons",parent:"mp216",ch:[]},"mp218":{l:"Facial colliculus",parent:"mp216",ch:[]},"mp219":{l:"Fovea superior",parent:"mp216",ch:[]},"mp220":{l:"Locus coeruleus",parent:"mp216",ch:[]},"mp221":{l:"Vestibular area (pontine part)",parent:"mp216",ch:[]},"mp222":{l:"Medulla oblongata",parent:"mp207",ch:["mp223","mp224","mp225","mp226","mp227","mp228","mp229","mp230"]},"mp223":{l:"Pyramidal decussation",parent:"mp222",ch:[]},"mp224":{l:"Pyramid",parent:"mp222",ch:[]},"mp225":{l:"Olive",parent:"mp222",ch:[]},"mp226":{l:"Lateral funiculus",parent:"mp222",ch:[]},"mp227":{l:"Gracile tubercle",parent:"mp222",ch:[]},"mp228":{l:"Gracile fasciculus",parent:"mp222",ch:[]},"mp229":{l:"Cuneate tubercle",parent:"mp222",ch:[]},"mp230":{l:"Cuneate fasciculus",parent:"mp222",ch:[]},"mp244":{l:"Sulci of brainstem",parent:"mp206",ch:["mp245","mp246","mp247","mp248","mp249","mp250","mp251","mp252","mp253"]},"mp245":{l:"Posterior median sulcus",parent:"mp244",ch:[]},"mp246":{l:"Anterior median fissure",parent:"mp244",ch:[]},"mp247":{l:"Anterolateral sulcus",parent:"mp244",ch:[]},"mp248":{l:"Posterolateral sulcus",parent:"mp244",ch:[]},"mp249":{l:"Intermediate sulcus",parent:"mp244",ch:[]},"mp250":{l:"Basilar sulcus",parent:"mp244",ch:[]},"mp251":{l:"Pontomedullary sulcus",parent:"mp244",ch:[]},"mp252":{l:"Median sulcus of Rhomboid Fossa",parent:"mp244",ch:[]},"mp253":{l:"Sulcus limitans",parent:"mp244",ch:[]}};
+
+var DESCS={cb:'The cerebellum coordinates voluntary movements such as posture, balance and coordination.',brain:'The brain is the central organ of the nervous system.',cns:'The CNS consists of the brain and spinal cord.',ns:'The nervous system carries messages between the brain and body.',bs:'The brainstem connects the brain to the spinal cord.',cortex:'The cerebral cortex is involved in higher-order brain functions.',dien:'The diencephalon relays motor and sensory signals.',sc:'The spinal cord transmits signals between brain and body.',men:'The meninges are three protective membranes surrounding the brain.',dura:'The dura mater is the tough outermost meningeal layer.',hfr:'The horizontal fissure (right) separates the superior and inferior cerebellar hemisphere.',hfl:'The horizontal fissure (left) mirrors the right horizontal fissure.',pfr:'The primary fissure (right) divides the cerebellum into anterior and posterior lobes.',pfl:'The primary fissure (left) mirrors the right primary fissure.',ant:'The anterior lobe receives spinal input and regulates limb movement.',post:'The posterior lobe is involved in fine motor coordination.',flocc:'The flocculus is involved in eye movement and balance control.'};
+var LATINS={cb:'Cerebellum',brain:'Encephalon',cns:'Systema nervosum centrale',ns:'Systema nervosum',cortex:'Cortex cerebri',bs:'Truncus encephali',dien:'Diencephalon',sc:'Medulla spinalis',men:'Meninges',dura:'Dura mater'};
+
+var S={
+  path:['ns','cns','brain','cb'],
+  noSel:false,      // true when user clicked empty space
+  mode:'n',
+  ddOpen:false,openId:null,openIdx:0,
+  ptab:'n',tt:null,prevState:null,
+  mSel:null,
+  mExpanded:{mp0:true},
+  panelOpen:false,panelFocusId:null,mFocusId:null,ctxId:null
+};
+
+function aid(){return S.noSel?null:S.path[S.path.length-1];}
+
+function handleViewportClick(ev){
+  if(S.noSel)return;
+  S.noSel=true;S.mode='n';S.mSel=null;
+  closeDD();renderBC();updateLP();
+  document.getElementById('cb-mapped').style.display='none';
+  document.getElementById('modebar').className='mode-bar';
+  var hi=document.getElementById('brain-highlight');
+  if(hi){hi.setAttribute('fill','rgba(70,120,255,.06)');hi.setAttribute('stroke','rgba(70,120,255,.1)');}
+  var hint=document.getElementById('vp-hint');if(hint)hint.style.opacity='1';
+}
+function selectNode(id){
+  S.noSel=false;
+  S.path=buildNPath(id);
+  S.mode='n';S.mSel=null;
+  closeDD();renderBC();updateLP();
+  document.getElementById('cb-mapped').style.display='none';
+  document.getElementById('modebar').className='mode-bar';
+  var hi=document.getElementById('brain-highlight');
+  if(hi){hi.setAttribute('fill','rgba(70,120,255,.15)');hi.setAttribute('stroke','rgba(70,120,255,.35)');}
+  var hint=document.getElementById('vp-hint');if(hint)hint.style.opacity='0';
+}
+
+function buildNPath(id){var p=[];var c=id;while(c){p.unshift(c);c=NODES[c]&&NODES[c].parent;}return p;}
+function closeDD(){if(!S.ddOpen)return;S.ddOpen=false;S.openId=null;document.getElementById('dd-menu').classList.remove('open');document.getElementById('dd-dismiss').classList.remove('active');}
+function closePanel(){S.panelOpen=false;document.getElementById('panel-overlay').style.display='none';}
+function closeCtx(){if(!S.ctxId)return;S.ctxId=null;var o=document.querySelector('.pt-node.ctx-active');if(o)o.classList.remove('ctx-active');var m=document.getElementById('pt-ctx-menu');if(m)m.remove();}
+
+function selActSib(s){S.noSel=false;S.path=S.path.slice(0,-1).concat([s]);closeDD();renderBC();updateLP();}
+function selChild(c){S.noSel=false;S.path=S.path.concat([c]);closeDD();renderBC();updateLP();}
+function selAncSib(idx,s){S.noSel=false;S.path=S.path.slice(0,idx).concat([s]);closeDD();renderBC();updateLP();}
+function tapLbl(idx){if(S.noSel)return;if(idx===S.path.length-1)return;S.path=S.path.slice(0,idx+1);closeDD();renderBC();updateLP();}
+function navToNNode(id){S.noSel=false;S.path=buildNPath(id);S.panelFocusId=id;updateLP();renderBC();renderPanel();setTimeout(jumpToFocus,40);}
+
+function switchPTab(t){if(t===S.ptab)return;S.prevState={path:S.path.slice(),mode:S.mode,mSel:S.mSel,ptab:S.ptab};S.ptab=t;if(t==='m'&&S.mode==='n'){S.mode='m';showToast('Switched to mapped layers');}else if(t==='n'&&S.mode==='m'){S.mode='n';showToast('Switched to normal anatomy');}updateLP();renderPanel();}
+function selectMapped(mId){S.mSel=mId;S.mode='m';S.ptab='m';updateLP();renderBC();document.getElementById('cb-mapped').style.display='block';document.getElementById('modebar').className='mode-bar mapped';if(S.panelOpen)renderPanel();}
+function toggleMExpand(mId,ev){ev.stopPropagation();if(S.mExpanded[mId])delete S.mExpanded[mId];else S.mExpanded[mId]=true;renderPanel();}
+
+function showToast(msg){clearToast();document.getElementById('toast-msg').textContent=msg;document.getElementById('toast').style.display='flex';S.tt=setTimeout(clearToast,4000);}
+function clearToast(){if(S.tt){clearTimeout(S.tt);S.tt=null;}document.getElementById('toast').style.display='none';}
+function undoLast(){if(!S.prevState)return;var ps=S.prevState;S.path=ps.path;S.mode=ps.mode;S.mSel=ps.mSel||null;S.ptab=ps.ptab||'n';S.prevState=null;S.noSel=false;clearToast();updateLP();renderBC();if(S.panelOpen)renderPanel();}
+
+function openPanel(){
+  S.panelOpen=true;closeDD();
+  if(!S.noSel)S.panelFocusId=aid();
+  document.getElementById('panel-overlay').style.display='flex';
+  renderPanel();
+  setTimeout(jumpToFocus,80);
+}
+function jumpToFocus(){var el=document.getElementById('panel-cur-node');var body=document.querySelector('.pbdy');if(!el||!body)return;body.scrollTop=Math.max(0,el.offsetTop-body.clientHeight/2+el.offsetHeight/2);}
+
+function openNodeCtx(nodeId,ev){
+  ev.stopPropagation();
+  if(S.ctxId===nodeId){closeCtx();return;}
+  closeCtx();S.ctxId=nodeId;
+  var row=ev.currentTarget.closest('.pt-node');if(row)row.classList.add('ctx-active');
+  var drawerRect=document.getElementById('panel-drawer').getBoundingClientRect();
+  var btnRect=ev.currentTarget.getBoundingClientRect();
+  var menu=document.createElement('div');menu.id='pt-ctx-menu';menu.className='pt-ctx';
+  menu.style.top=(btnRect.top-drawerRect.top+26)+'px';
+  menu.innerHTML='<div class="pt-ctx-item" onclick="doAction(\'hide\',\''+nodeId+'\')"><i class="ti ti-eye-off"></i>Hide</div>'+
+    '<div class="pt-ctx-item" onclick="doAction(\'hide-others\',\''+nodeId+'\')"><i class="ti ti-eye-off"></i>Hide others</div>'+
+    '<div class="pt-ctx-divider"></div>'+
+    '<div class="pt-ctx-item" onclick="doAction(\'fade\',\''+nodeId+'\')"><i class="ti ti-adjustments"></i>Fade</div>'+
+    '<div class="pt-ctx-item" onclick="doAction(\'fade-others\',\''+nodeId+'\')"><i class="ti ti-adjustments"></i>Fade others</div>'+
+    '<div class="pt-ctx-divider"></div>'+
+    '<div class="pt-ctx-item" onclick="doAction(\'isolate\',\''+nodeId+'\')"><i class="ti ti-focus-2"></i>Isolate</div>';
+  document.getElementById('panel-drawer').appendChild(menu);
+}
+function doAction(a,id){var n=NODES[id]||MNODES[id];var l=n?n.l:id;var m={'hide':'Hidden: '+l,'hide-others':'Hidden all except '+l,'fade':'Faded: '+l,'fade-others':'Faded all except '+l,'isolate':'Isolated: '+l};showToast(m[a]||a);closeCtx();}
+
+function renderBC(){
+  var scroll=document.getElementById('bc-scroll');if(!scroll)return;
+  if(S.noSel){scroll.innerHTML='';return;}
+  var html='';
+  S.path.forEach(function(id,idx){
+    var n=NODES[id];if(!n)return;
+    var isActive=idx===S.path.length-1,isOpen=S.openId===id;
+    if(idx>0)html+='<div class="bc-sep">›</div>';
+    html+='<div class="bc-item"><div class="bc-crumb">';
+    html+='<div class="bc-lbl'+(isActive?' active':'')+'" onclick="tapLbl('+idx+')">'+n.l.toUpperCase();
+    if(S.mode==='m'&&isActive&&S.mSel)html+='<span class="bc-mapped-badge" title="Mapped layer active"></span>';
+    html+='</div>';
+    html+='<div class="bc-chev'+(isOpen?' open':'')+'" onclick="openCrumbDD(\''+id+'\','+idx+',event)"><i class="ti ti-chevron-down"></i></div>';
+    html+='</div></div>';
+  });
+  scroll.innerHTML=html;
+  var a=scroll.querySelector('.bc-lbl.active');if(a)a.scrollIntoView({inline:'end',block:'nearest'});
+}
+
+function openCrumbDD(id,idx,ev){
+  ev.stopPropagation();
+  if(S.openId===id){closeDD();return;}
+  S.ddOpen=true;S.openId=id;S.openIdx=idx;
+  var fr=document.getElementById('ca').getBoundingClientRect(),br=ev.currentTarget.getBoundingClientRect();
+  var menu=document.getElementById('dd-menu');
+  var left=br.left-fr.left,top=br.bottom-fr.top+2;
+  if(left+220>fr.width)left=fr.width-225;
+  menu.style.left=left+'px';menu.style.top=top+'px';
+  menu.classList.add('open');document.getElementById('dd-dismiss').classList.add('active');
+  renderBC();buildDD(id,idx);
+}
+function buildDD(id,idx){
+  var n=NODES[id];if(!n)return;
+  var isActive=idx===S.path.length-1;
+  var html='';
+  if(isActive){
+    var sibs=n.sibs||[];
+    if(sibs.length){html+='<div class="dd-section-hdr">Siblings</div>';sibs.forEach(function(s){var sn=NODES[s];if(!sn)return;html+='<div class="dd-item'+(s===id?' current':'')+'" '+(s===id?'':'onclick="selActSib(\''+s+'\')"')+'><i class="ti ti-point"></i>'+sn.l+'</div>';});}
+    var ch=n.ch||[];
+    if(ch.length){html+='<div class="dd-divider"></div><div class="dd-section-hdr">Inside '+n.l+'</div>';ch.forEach(function(c){var cn=NODES[c];if(!cn)return;html+='<div class="dd-item" onclick="selChild(\''+c+'\')"><i class="ti ti-corner-down-right"></i>'+cn.l+'</div>';});}
+    html+='<div class="dd-divider"></div><div class="dd-see-hier" onclick="openPanel()"><i class="ti ti-layout-sidebar-right"></i>See full hierarchy</div>';
+  } else {
+    var sibs2=n.sibs||[];
+    if(sibs2.length){html+='<div class="dd-section-hdr">Siblings of '+n.l+'</div>';sibs2.forEach(function(s){var sn=NODES[s];if(!sn)return;html+='<div class="dd-item" onclick="selAncSib('+idx+',\''+s+'\')"><i class="ti ti-point"></i>'+sn.l+'</div>';});}
+    else html+='<div style="padding:10px 12px;font-size:12px;color:rgba(255,255,255,.3)">No siblings</div>';
+    html+='<div class="dd-divider"></div><div class="dd-see-hier" onclick="openPanel()"><i class="ti ti-layout-sidebar-right"></i>See full hierarchy</div>';
+  }
+  document.getElementById('dd-menu').innerHTML=html;
+}
+
+function renderPanel(){
+  closeCtx();
+  var ptN=document.getElementById('ptab-n'),ptM=document.getElementById('ptab-m'),banner=document.getElementById('pd-banner');
+  if(ptN)ptN.className='ptab'+(S.ptab==='n'?' active-n':'');
+  if(ptM)ptM.className='ptab'+(S.ptab==='m'?' active-m':'');
+  if(banner){
+    if(S.noSel&&S.ptab==='n'){banner.textContent='Browse the full hierarchy';banner.className='pd-mode-banner nosel';}
+    else if(S.ptab==='n'){banner.textContent='Viewing normal anatomy';banner.className='pd-mode-banner normal';}
+    else{banner.textContent='Viewing mapped layers';banner.className='pd-mode-banner mapped';}
+  }
+  var q=((document.getElementById('psearch')||{}).value||'').toLowerCase();
+  var pbdy=document.getElementById('pbdy');if(!pbdy)return;
+  var html='';
+  if(S.ptab==='n'){
+    // Normal: if noSel, show full tree from root expanded 1 level; else show current path open
+    function isNExpanded(id,depth){
+      if(S.noSel)return depth===0; // only root level open
+      return S.path.includes(id);
+    }
+    function rN(id,depth){
+      var n=NODES[id];if(!n)return;
+      var isActive=!S.noSel&&id===aid(),isFocus=id===S.panelFocusId;
+      if(q&&!n.l.toLowerCase().includes(q)){if(n.ch&&isNExpanded(id,depth))n.ch.forEach(function(c){rN(c,depth+1);});return;}
+      var pl=Math.min(depth*12+8,68);
+      var nId=isFocus?'id="panel-cur-node"':'';
+      html+='<div '+nId+' class="pt-node'+(isActive?' n-selected':'')+(isFocus?' focus-jump':'')+'" style="padding-left:'+pl+'px" onclick="navToNNode(\''+id+'\')">';
+      if(n.ch&&n.ch.length)html+='<span class="pt-expander"><i class="ti ti-'+(isNExpanded(id,depth)?'chevron-down':'chevron-right')+'"></i></span>';
+      else html+='<span class="pt-expander"></span>';
+      html+='<div class="pt-lbl-wrap"><span class="pt-lbl">'+n.l+'</span>';
+      if(LATINS[id])html+='<span class="pt-sublbl">'+LATINS[id]+'</span>';
+      html+='</div>';
+      html+='<button class="pt-dotbtn" onclick="openNodeCtx(\''+id+'\',event)" aria-label="More options"><i class="ti ti-dots-vertical"></i></button>';
+      html+='</div>';
+      if(n.ch&&isNExpanded(id,depth))n.ch.forEach(function(c){rN(c,depth+1);});
+    }
+    rN('ns',0);
+  } else {
+    function isVisible(mId){var n=MNODES[mId];if(!n)return false;if(!n.parent)return true;return !!S.mExpanded[n.parent]&&isVisible(n.parent);}
+    function rM(mId,depth){
+      var n=MNODES[mId];if(!n)return;
+      if(!isVisible(mId))return;
+      var isSel=mId===S.mSel;
+      var hasKids=n.ch&&n.ch.length>0,isExp=!!S.mExpanded[mId];
+      if(q&&!n.l.toLowerCase().includes(q)){if(hasKids)n.ch.forEach(function(c){rM(c,depth+1);});return;}
+      var pl=Math.min(depth*12+8,80);
+      html+='<div class="pt-node'+(isSel?' m-selected':'')+'" style="padding-left:'+pl+'px" onclick="selectMapped(\''+mId+'\')">';
+      if(hasKids)html+='<span class="pt-expander amber" onclick="toggleMExpand(\''+mId+'\',event)"><i class="ti ti-'+(isExp?'chevron-down':'chevron-right')+'"></i></span>';
+      else html+='<span class="pt-expander"><i class="ti ti-diamond" style="font-size:9px;color:rgba(255,175,50,.45)"></i></span>';
+      html+='<span class="pt-lbl-m" style="color:'+(isSel?'rgba(255,205,80,.98)':'rgba(255,195,70,.65)')+'">'+n.l+'</span>';
+      if(isSel)html+='<i class="ti ti-check" style="font-size:11px;color:rgba(255,175,50,.7);flex-shrink:0;margin-left:auto"></i>';
+      html+='<button class="pt-dotbtn" onclick="openNodeCtx(\''+mId+'\',event)" aria-label="More options"><i class="ti ti-dots-vertical"></i></button>';
+      html+='</div>';
+      if(hasKids&&isExp)n.ch.forEach(function(c){rM(c,depth+1);});
+    }
+    rM('mp0',0);
+  }
+  if(!html)html='<div class="pt-no-match">No results</div>';
+  pbdy.innerHTML=html;
+}
+
+function updateLP(){
+  var panel=document.getElementById('left-panel');if(!panel)return;
+  if(S.noSel){
+    panel.innerHTML='<div class="lp-nosel">'+
+      '<i class="ti ti-3d-rotate"></i>'+
+      '<div class="lp-nosel-txt">Tap a structure in the 3D view<br>to see its details here</div>'+
+      '<div class="lp-nosel-hint" onclick="openPanel()">Browse the anatomy tree →</div>'+
+      '</div>';
+    return;
+  }
+  var id=aid();var n=NODES[id];if(!n)return;
+  var hasMapped=S.mode==='m'&&S.mSel;
+  var mn=hasMapped?MNODES[S.mSel]:null;
+  panel.innerHTML=
+    '<div class="lp-struct">'+
+    '<div class="lp-name">'+n.l+'</div>'+
+    '<div class="lp-latin">'+(LATINS[id]||n.l)+'</div>'+
+    '<div class="lp-actions-row">'+
+    '<div class="lp-icon-btn"><i class="ti ti-volume"></i></div>'+
+    '<div class="lp-icon-btn"><i class="ti ti-dots"></i></div>'+
+    '</div></div>'+
+    '<div class="lp-action-btns">'+
+    '<div class="lp-act"><i class="ti ti-eye-off"></i>ISOLATE</div>'+
+    '<div class="lp-act"><i class="ti ti-eye"></i>HIDE</div>'+
+    '<div class="lp-act"><i class="ti ti-adjustments"></i>FADE</div>'+
+    '</div>'+
+    (hasMapped?'<div class="lp-mapped-banner"><i class="ti ti-diamond"></i><span>'+(mn?mn.l:'Mapped layer')+' active</span></div>':'')+
+    '<div class="lp-tabs"><div class="lp-tab active">DESCRIPTION</div><div class="lp-tab">CROSS-SECTIONS</div></div>'+
+    '<div class="lp-body"><div class="lp-desc">'+(DESCS[id]||'Anatomical structure.')+'</div></div>';
+}
+
+document.getElementById('pbdy').addEventListener('click',function(e){if(!e.target.closest('.pt-dotbtn')&&!e.target.closest('#pt-ctx-menu'))closeCtx();});
+
+// Init: start with Cerebellum selected
+selectNode('cb');
+</script>
